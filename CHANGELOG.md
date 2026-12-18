@@ -2,6 +2,19 @@
 
 All notable changes to CPUI are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The [versioning policy](https://cpui.io/guides/versioning/) defines breaking changes and how APIs are deprecated.
 
+## [Unreleased]
+
+### Fixed
+
+- A reorderable list drops the carried item at the slot of the release point in the list as it is then, even when the app removed or reordered items while it was carried, and no longer panics when the list shrinks. (#524)
+- A floating panel keeps its place against the window's margin when the window narrows, instead of jumping a panel width across; a context menu still opens up or left of the pointer where it would run past the edge. (#524)
+- A combobox applies typed or pasted text before the list keys that came with it, so Enter and the arrows act on the options the text leaves. (#524)
+- A text input and a combobox ignore editing keys while an input method composes, so the committed caret and chosen options stay where they were. (#524)
+- A tab bar scrolls the selected tab into view again when a rename or a close changes the tabs around it, while leaving a scroll of the user's own where it is. (#524)
+- End in a soft-wrapped row of a text area puts the caret at the end of that row, and Home returns to its start, instead of moving to the next row's start. (#524)
+- A rounded clipping container draws its border at the effective scale under a subtree scale, as it does at the same display scale. (#524)
+- A rounded clipping container with children keeps its inset focus ring at the window edge. (#524)
+
 ## [0.4.0] - 2026-12-17
 
 Subtree `scale` and `translate`, frame timing and focus inspectors, richer text layout for right-to-left and wrapped text, a batch of widget and input fixes, and X11 windows that draw completely over `ssh -X`.
